@@ -3,6 +3,14 @@ from fastapi import Depends, HTTPException
 from fastapi.security import HTTPBearer
 from jose import jwt
 import datetime
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
+
+SECRET_KEY = os.getenv("SECRET_KEY")
+
+secret = SECRET_KEY
 
 security = HTTPBearer()
 
@@ -16,8 +24,6 @@ def criar_hash_senha(senha):
 
 def verificar_hash_senha(senha_digitada,senha_banco):
     return pwd_context.verify(senha_digitada,senha_banco)
-
-secret = "labroncio"
 
 def gerar_acess_token(user_id):
     payload = {"user_id": user_id,"exp": datetime.datetime.utcnow() + datetime.timedelta(minutes=15)}
